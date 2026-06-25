@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Research to Decision Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}?v=20260330">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar panel">
+      <div class="topbar-brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <p class="kicker">AI Research -> Decision Engine</p>
+          <h1>Decision Workspace</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <p class="topbar-note">4-agent orchestration</p>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme" aria-pressed="false">
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+          <span id="themeToggleLabel">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-grid">
+      <aside class="sidebar">
+        <section class="panel sidebar-panel intro-panel">
+          <p class="kicker">Product Demo</p>
+          <h2>AI Research <span>to</span> Decision Engine</h2>
+          <p class="lede">Turn startup and product questions into a transparent recommendation pipeline with role-specific analysis and explicit handoffs.</p>
+          <p class="intro-meta">Pipeline: Researcher -> Analyst -> Skeptic -> Decision</p>
+        </section>
+
+        <section class="panel sidebar-panel runs-panel">
+          <div class="panel-head">
+            <h3>Recent Runs</h3>
+            <button id="refreshRunsButton" class="ghost-button" type="button">Refresh</button>
+          </div>
+          <div id="recentRuns" class="recent-runs empty-state">No runs yet.</div>
+        </section>
+      </aside>
+
+      <main class="main-workspace">
+        <section class="panel hero-panel">
+          <div class="hero-copy">
+            <p class="kicker">Visible Orchestration</p>
+            <h2>From open question to decisive output</h2>
+            <p>Each agent contributes a focused perspective with structured outputs, making the final recommendation auditable and easy to explain.</p>
+          </div>
+          <div class="hero-metrics" id="metricStrip">
+            <article class="metric-card">
+              <span class="metric-label">Words</span>
+              <strong id="wordCountMetric">0</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Agents</span>
+              <strong id="agentCountMetric">4</strong>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Time Saved</span>
+              <strong id="timeSavedMetric">0m</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel input-panel">
+          <div class="panel-head">
+            <h3>Decision Input</h3>
+            <p>Frame one high-stakes question clearly.</p>
+          </div>
+          <form id="analysisForm">
+            <div class="field-block">
+              <label for="question">Business Question</label>
+              <textarea id="question" name="question" rows="5" placeholder="Should we build an AI assistant that helps students tailor resumes for specific roles?" required></textarea>
+            </div>
+
+            <div class="field-grid">
+              <div class="field-block">
+                <label for="context">Optional Context</label>
+                <textarea id="context" name="context" rows="4" placeholder="Target users, constraints, traction, budget, distribution, or execution realities."></textarea>
+              </div>
+              <div class="field-block">
+                <label for="decisionGoal">Optional Decision Goal</label>
+                <textarea id="decisionGoal" name="decisionGoal" rows="4" placeholder="Example: Decide if this should become a six-week MVP this quarter."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button id="submitButton" type="submit">Run Decision Engine</button>
+              <p class="status-copy" id="statusText">Ready for a new run.</p>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel workflow-panel">
+          <div class="panel-head">
+            <h3>Execution Trace</h3>
+            <p>Live status across all agent stages.</p>
+          </div>
+          <div id="progressList" class="progress-list"></div>
+          <div id="errorBox" class="error-box hidden"></div>
+        </section>
+
+        <section class="results-grid">
+          <article class="panel result-card researcher-card">
+            <div class="result-head">
+              <h3>Researcher</h3>
+              <span class="time-chip" id="researcherTime">Pending</span>
+            </div>
+            <div id="researcherResult" class="card-body muted">Run the engine to view clarified framing, assumptions, and evaluation criteria.</div>
+          </article>
+
+          <article class="panel result-card analyst-card">
+            <div class="result-head">
+              <h3>Analyst</h3>
+              <span class="time-chip" id="analystTime">Pending</span>
+            </div>
+            <div id="analystResult" class="card-body muted">The Analyst will assess market attractiveness, feasibility, and major tradeoffs.</div>
+          </article>
+
+          <article class="panel result-card skeptic-card">
+            <div class="result-head">
+              <h3>Skeptic</h3>
+              <span class="time-chip" id="skepticTime">Pending</span>
+            </div>
+            <div id="skepticResult" class="card-body muted">The Skeptic will stress-test assumptions and flag missing evidence before commitment.</div>
+          </article>
+
+          <article class="panel result-card decision-card">
+            <div class="result-head">
+              <h3>Final Decision</h3>
+              <span class="time-chip" id="decisionTime">Pending</span>
+            </div>
+            <div id="decisionResult" class="card-body muted">The Decision Agent will synthesize a verdict, confidence score, and top next actions.</div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', path='app.js') }}?v=20260330" defer></script>
+</body>
+</html>
